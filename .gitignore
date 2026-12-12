@@ -1,0 +1,8 @@
+.pio/
+.vscode/
+*.raw
+*.log
+*.db
+*.net
+*.op.raw
+*-backups/
