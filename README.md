@@ -20,16 +20,12 @@ Developed during my social service at the Laboratorio de Instrumentación Biomé
 
 ## Demo stimulator
 
-Single low-side VCCS (TL082 op-amp + 2N7000 MOSFET, 100 Ω sense resistor → 5 mA hard ceiling) → series 1 µF DC-blocking capacitor → 100 kΩ bleed resistor across it for passive recovery. An Arduino Uno generates the pulse timing, scaled to the current reference by a 10:1 divider.
+Single low-side VCCS (TL082 op-amp + 2N7000 MOSFET with a 100 nF gate–source capacitor, 100 Ω sense resistor → 5 mA hard ceiling) → series 1 µF DC-blocking capacitor → 100 kΩ bleed resistor across it for passive recovery. An Arduino Uno generates the pulse timing, scaled to the current reference by a 10:1 divider.
 
 Power is entirely from floating 9 V batteries: a 4 × 9 V stack (~36 V) for the output stage and a ±9 V split supply for the op-amp.
 
 - **Simulation** (`demo/simulations/DemoTest.asc`): charge delivered +191.8 nC, charge returned −198.4 nC, so the residual is about 3.5% and on the safe side (slightly more returned than delivered).
-- **Bench:** early skin tests gave no sensation, even though the scope showed what looked like a correct 500 mV on the sense resistor. Two hidden faults explained it:
-  - a leakage path in the breadboard (~8 kΩ) between the high-voltage rail and the MOSFET
-  - a MOSFET whose gate oxide had been punctured by inductive spikes on turn-off
-
-  A clean rebuild with a 100 nF capacitor across gate and source fixed both. The rebuilt circuit regulated flat across 1–5.1 kΩ loads and gave a clear, repeatable tingling at 50 Hz, 200 µs, 5 mA.
+- **Bench:** regulated flat across 1–5.1 kΩ loads and gave a clear, repeatable tingling at 50 Hz, 200 µs, 5 mA.
 
 `demo/firmware/` is the PlatformIO (Arduino Uno) pulse generator: 0.5 s bursts of 50 Hz, 200 µs pulses, separated by 0.5 s of silence.
 
@@ -69,6 +65,7 @@ docs/images/              Simulation screenshots
 This is a learning prototype, **not a medical device**. Don't use it on anyone.
 
 - The demo has **no galvanic isolation**. It was only ever used on the bench, with an operator present, running entirely from floating batteries, and with the laptop unplugged from mains whenever electrodes were on skin.
+- The demo was tested only on myself; no other participants.
 - ElectroStimmy has never been built.
 - Electrical stimulation through the chest or across the heart, or on anyone with an implanted device, is dangerous.
 
